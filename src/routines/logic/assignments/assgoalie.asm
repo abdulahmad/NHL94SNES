@@ -272,7 +272,7 @@ assgoalie:							; called from assnearest, asstab
 	bcs .18							;too far: position
 	lda.w #$005A					;90 frames
 	sta.w pf2aip,x					;lock for 90 frames
-	lda.w #SPAgcover				;cover the puck
+	lda.w #SPAgokneehold				;cover the puck
 	jsl.l SetSPAFromA				;start it
 .20:								; return
 	rtl
@@ -282,7 +282,7 @@ assgoalie:							; called from assnearest, asstab
 .22:								;poke check in direction A
 	sta.w facedir,x					;face it
 	sta.w pfalock,x					;lock his facing
-	lda.w #SPAgpoke					;poke check
+	lda.w #SPAgoaliepoke					;poke check
 	jsl.l SetSPAFromA				;start it
 	lda.w #$00F0					;240 frames
 	sta.w goaliedivewait,x			;no poke for 4 s
