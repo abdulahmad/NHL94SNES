@@ -46,11 +46,11 @@ SPFcrosscheck	=	518				; 16 frames: cross check (SPAcrosscheck; new in 94S)
 SPFGoalie		=	534				; 112 frames: the goalie
 SPFgready		=	646				; 16 frames: the goalie ready, 2 per direction
 SPFgdive		=	662				; 16 frames: the goalie diving
-SPFgpoke		=	678				; 16 frames: the goalie poke check (new in 94S)
-SPFgcover		=	694				; 24 frames: the goalie covering the puck (new in 94S)
-SPFgbutterfly	=	718				; 24 frames: the goalie butterfly save (new in 94S)
-SPFgsprawll		=	742				; 24 frames: the goalie sprawling left (new in 94S)
-SPFgsprawlr		=	766				; 24 frames: the goalie sprawling right (new in 94S)
+SPFgoaliepoke		=	678				; 16 frames: the goalie poke check (new in 94S)
+SPFgokneehold		=	694				; 24 frames: the goalie covering the puck (new in 94S)
+SPFgofallback	=	718				; 24 frames: the goalie butterfly save (new in 94S)
+SPFgofallglove		=	742				; 24 frames: the goalie sprawling left (new in 94S)
+SPFgofallstick		=	766				; 24 frames: the goalie sprawling right (new in 94S)
 SPFpump2		=	790				; 31 frames: the second fist pump (SPApump2; new in 94S)
 SPFunused		=	821				; 11 frames: used only by SPAunused1 and SPAunused2, which nothing sets
 SPFboardfront	=	832				; 16 frames: checked into the boards, from the front (new in 94S)
@@ -207,70 +207,70 @@ SPAgoaliepoke:							;assgoalie: the controlled goalie's X button, the CPU goali
 									;when an opponent has the puck near
 	dw .d0,.d1,.d2,.d3,.d4,.d5,.d6,.d7
 	dw 0
-.d0:	dw SPFgpoke,4,SPFgpoke+1,15,SPFgpoke,-6
-.d1:	dw SPFgpoke+2,4,SPFgpoke+3,15,SPFgpoke+2,-6
-.d2:	dw SPFgpoke+4,4,SPFgpoke+5,15,SPFgpoke+4,-6
-.d3:	dw SPFgpoke+6,4,SPFgpoke+7,15,SPFgpoke+6,-6
-.d4:	dw SPFgpoke+8,4,SPFgpoke+9,15,SPFgpoke+8,-6
-.d5:	dw SPFgpoke+10,4,SPFgpoke+11,15,SPFgpoke+10,-6
-.d6:	dw SPFgpoke+12,4,SPFgpoke+13,15,SPFgpoke+12,-6
-.d7:	dw SPFgpoke+14,4,SPFgpoke+15,15,SPFgpoke+14,-6
+.d0:	dw SPFgoaliepoke,4,SPFgoaliepoke+1,15,SPFgoaliepoke,-6
+.d1:	dw SPFgoaliepoke+2,4,SPFgoaliepoke+3,15,SPFgoaliepoke+2,-6
+.d2:	dw SPFgoaliepoke+4,4,SPFgoaliepoke+5,15,SPFgoaliepoke+4,-6
+.d3:	dw SPFgoaliepoke+6,4,SPFgoaliepoke+7,15,SPFgoaliepoke+6,-6
+.d4:	dw SPFgoaliepoke+8,4,SPFgoaliepoke+9,15,SPFgoaliepoke+8,-6
+.d5:	dw SPFgoaliepoke+10,4,SPFgoaliepoke+11,15,SPFgoaliepoke+10,-6
+.d6:	dw SPFgoaliepoke+12,4,SPFgoaliepoke+13,15,SPFgoaliepoke+12,-6
+.d7:	dw SPFgoaliepoke+14,4,SPFgoaliepoke+15,15,SPFgoaliepoke+14,-6
 SPAgoalieknee:							; SPAgokneehold's frames held 20, not 90; nothing sets it
 	dw .d0,.d1,.d2,.d3,.d4,.d5,.d6,.d7
 	dw 0
-.d0:	dw SPFgcover,6,SPFgcover+1,6,SPFgcover+2,20,SPFgcover+1,6,SPFgcover,6,SPFgready,-8
-.d1:	dw SPFgcover+3,6,SPFgcover+4,6,SPFgcover+5,20,SPFgcover+4,6,SPFgcover+3,6,SPFgready+2,-8
-.d2:	dw SPFgcover+6,6,SPFgcover+7,6,SPFgcover+8,20,SPFgcover+7,6,SPFgcover+6,6,SPFgready+4,-8
-.d3:	dw SPFgcover+9,6,SPFgcover+10,6,SPFgcover+11,20,SPFgcover+10,6,SPFgcover+9,6,SPFgready+6,-8
-.d4:	dw SPFgcover+12,6,SPFgcover+13,6,SPFgcover+14,20,SPFgcover+13,6,SPFgcover+12,6,SPFgready+8,-8
-.d5:	dw SPFgcover+15,6,SPFgcover+16,6,SPFgcover+17,20,SPFgcover+16,6,SPFgcover+15,6,SPFgready+10,-8
-.d6:	dw SPFgcover+18,6,SPFgcover+19,6,SPFgcover+20,20,SPFgcover+19,6,SPFgcover+18,6,SPFgready+12,-8
-.d7:	dw SPFgcover+21,6,SPFgcover+22,6,SPFgcover+23,20,SPFgcover+22,6,SPFgcover+21,6,SPFgready+14,-8
+.d0:	dw SPFgokneehold,6,SPFgokneehold+1,6,SPFgokneehold+2,20,SPFgokneehold+1,6,SPFgokneehold,6,SPFgready,-8
+.d1:	dw SPFgokneehold+3,6,SPFgokneehold+4,6,SPFgokneehold+5,20,SPFgokneehold+4,6,SPFgokneehold+3,6,SPFgready+2,-8
+.d2:	dw SPFgokneehold+6,6,SPFgokneehold+7,6,SPFgokneehold+8,20,SPFgokneehold+7,6,SPFgokneehold+6,6,SPFgready+4,-8
+.d3:	dw SPFgokneehold+9,6,SPFgokneehold+10,6,SPFgokneehold+11,20,SPFgokneehold+10,6,SPFgokneehold+9,6,SPFgready+6,-8
+.d4:	dw SPFgokneehold+12,6,SPFgokneehold+13,6,SPFgokneehold+14,20,SPFgokneehold+13,6,SPFgokneehold+12,6,SPFgready+8,-8
+.d5:	dw SPFgokneehold+15,6,SPFgokneehold+16,6,SPFgokneehold+17,20,SPFgokneehold+16,6,SPFgokneehold+15,6,SPFgready+10,-8
+.d6:	dw SPFgokneehold+18,6,SPFgokneehold+19,6,SPFgokneehold+20,20,SPFgokneehold+19,6,SPFgokneehold+18,6,SPFgready+12,-8
+.d7:	dw SPFgokneehold+21,6,SPFgokneehold+22,6,SPFgokneehold+23,20,SPFgokneehold+22,6,SPFgokneehold+21,6,SPFgready+14,-8
 SPAgokneehold:							;assgoalie: the goalie drops on the puck for 90 frames when an opponent is
 									;near it
 	dw .d0,.d1,.d2,.d3,.d4,.d5,.d6,.d7
 	dw 0
-.d0:	dw SPFgcover,6,SPFgcover+1,6,SPFgcover+2,90,SPFgcover+1,6,SPFgcover,6,SPFgready,-4
-.d1:	dw SPFgcover+3,6,SPFgcover+4,6,SPFgcover+5,90,SPFgcover+4,6,SPFgcover+3,6,SPFgready+2,-4
-.d2:	dw SPFgcover+6,6,SPFgcover+7,6,SPFgcover+8,90,SPFgcover+7,6,SPFgcover+6,6,SPFgready+4,-4
-.d3:	dw SPFgcover+9,6,SPFgcover+10,6,SPFgcover+11,90,SPFgcover+10,6,SPFgcover+9,6,SPFgready+6,-4
-.d4:	dw SPFgcover+12,6,SPFgcover+13,6,SPFgcover+14,90,SPFgcover+13,6,SPFgcover+12,6,SPFgready+8,-4
-.d5:	dw SPFgcover+15,6,SPFgcover+16,6,SPFgcover+17,90,SPFgcover+16,6,SPFgcover+15,6,SPFgready+10,-4
-.d6:	dw SPFgcover+18,6,SPFgcover+19,6,SPFgcover+20,90,SPFgcover+19,6,SPFgcover+18,6,SPFgready+12,-4
-.d7:	dw SPFgcover+21,6,SPFgcover+22,6,SPFgcover+23,90,SPFgcover+22,6,SPFgcover+21,6,SPFgready+14,-4
+.d0:	dw SPFgokneehold,6,SPFgokneehold+1,6,SPFgokneehold+2,90,SPFgokneehold+1,6,SPFgokneehold,6,SPFgready,-4
+.d1:	dw SPFgokneehold+3,6,SPFgokneehold+4,6,SPFgokneehold+5,90,SPFgokneehold+4,6,SPFgokneehold+3,6,SPFgready+2,-4
+.d2:	dw SPFgokneehold+6,6,SPFgokneehold+7,6,SPFgokneehold+8,90,SPFgokneehold+7,6,SPFgokneehold+6,6,SPFgready+4,-4
+.d3:	dw SPFgokneehold+9,6,SPFgokneehold+10,6,SPFgokneehold+11,90,SPFgokneehold+10,6,SPFgokneehold+9,6,SPFgready+6,-4
+.d4:	dw SPFgokneehold+12,6,SPFgokneehold+13,6,SPFgokneehold+14,90,SPFgokneehold+13,6,SPFgokneehold+12,6,SPFgready+8,-4
+.d5:	dw SPFgokneehold+15,6,SPFgokneehold+16,6,SPFgokneehold+17,90,SPFgokneehold+16,6,SPFgokneehold+15,6,SPFgready+10,-4
+.d6:	dw SPFgokneehold+18,6,SPFgokneehold+19,6,SPFgokneehold+20,90,SPFgokneehold+19,6,SPFgokneehold+18,6,SPFgready+12,-4
+.d7:	dw SPFgokneehold+21,6,SPFgokneehold+22,6,SPFgokneehold+23,90,SPFgokneehold+22,6,SPFgokneehold+21,6,SPFgready+14,-4
 SPAgofallback:						; assgoalie_list 8: a slow shot straight at the goalie
 	dw .d0,.d1,.d2,.d3,.d4,.d5,.d6,.d7
 	dw 0
-.d0:	dw SPFgbutterfly,6,SPFgbutterfly+1,6,SPFgbutterfly+2,20,SPFgready,-4
-.d1:	dw SPFgbutterfly+3,6,SPFgbutterfly+4,6,SPFgbutterfly+5,20,SPFgready+2,-4
-.d2:	dw SPFgbutterfly+6,6,SPFgbutterfly+7,6,SPFgbutterfly+8,20,SPFgready+4,-4
-.d3:	dw SPFgbutterfly+9,6,SPFgbutterfly+10,6,SPFgbutterfly+11,20,SPFgready+6,-4
-.d4:	dw SPFgbutterfly+12,6,SPFgbutterfly+13,6,SPFgbutterfly+14,20,SPFgready+8,-4
-.d5:	dw SPFgbutterfly+15,6,SPFgbutterfly+16,6,SPFgbutterfly+17,20,SPFgready+10,-4
-.d6:	dw SPFgbutterfly+18,6,SPFgbutterfly+19,6,SPFgbutterfly+20,20,SPFgready+12,-4
-.d7:	dw SPFgbutterfly+21,6,SPFgbutterfly+22,6,SPFgbutterfly+23,20,SPFgready+14,-4
+.d0:	dw SPFgofallback,6,SPFgofallback+1,6,SPFgofallback+2,20,SPFgready,-4
+.d1:	dw SPFgofallback+3,6,SPFgofallback+4,6,SPFgofallback+5,20,SPFgready+2,-4
+.d2:	dw SPFgofallback+6,6,SPFgofallback+7,6,SPFgofallback+8,20,SPFgready+4,-4
+.d3:	dw SPFgofallback+9,6,SPFgofallback+10,6,SPFgofallback+11,20,SPFgready+6,-4
+.d4:	dw SPFgofallback+12,6,SPFgofallback+13,6,SPFgofallback+14,20,SPFgready+8,-4
+.d5:	dw SPFgofallback+15,6,SPFgofallback+16,6,SPFgofallback+17,20,SPFgready+10,-4
+.d6:	dw SPFgofallback+18,6,SPFgofallback+19,6,SPFgofallback+20,20,SPFgready+12,-4
+.d7:	dw SPFgofallback+21,6,SPFgofallback+22,6,SPFgofallback+23,20,SPFgready+14,-4
 SPAgofallglove:						; assgoalie_list 7: a shot from a wide angle, to the left
 	dw .d0,.d1,.d2,.d3,.d4,.d5,.d6,.d7
 	dw 0
-.d0:	dw SPFgsprawll,4,SPFgsprawll+1,4,SPFgsprawll+2,20,SPFgready,-4
-.d1:	dw SPFgsprawll+3,4,SPFgsprawll+4,4,SPFgsprawll+5,20,SPFgready+2,-4
-.d2:	dw SPFgsprawll+6,4,SPFgsprawll+7,4,SPFgsprawll+8,20,SPFgready+4,-4
-.d3:	dw SPFgsprawll+9,4,SPFgsprawll+10,4,SPFgsprawll+11,20,SPFgready+6,-4
-.d4:	dw SPFgsprawll+12,4,SPFgsprawll+13,4,SPFgsprawll+14,20,SPFgready+8,-4
-.d5:	dw SPFgsprawll+15,4,SPFgsprawll+16,4,SPFgsprawll+17,20,SPFgready+10,-4
-.d6:	dw SPFgsprawll+18,4,SPFgsprawll+19,4,SPFgsprawll+20,20,SPFgready+12,-4
-.d7:	dw SPFgsprawll+21,4,SPFgsprawll+22,4,SPFgsprawll+23,20,SPFgready+14,-4
+.d0:	dw SPFgofallglove,4,SPFgofallglove+1,4,SPFgofallglove+2,20,SPFgready,-4
+.d1:	dw SPFgofallglove+3,4,SPFgofallglove+4,4,SPFgofallglove+5,20,SPFgready+2,-4
+.d2:	dw SPFgofallglove+6,4,SPFgofallglove+7,4,SPFgofallglove+8,20,SPFgready+4,-4
+.d3:	dw SPFgofallglove+9,4,SPFgofallglove+10,4,SPFgofallglove+11,20,SPFgready+6,-4
+.d4:	dw SPFgofallglove+12,4,SPFgofallglove+13,4,SPFgofallglove+14,20,SPFgready+8,-4
+.d5:	dw SPFgofallglove+15,4,SPFgofallglove+16,4,SPFgofallglove+17,20,SPFgready+10,-4
+.d6:	dw SPFgofallglove+18,4,SPFgofallglove+19,4,SPFgofallglove+20,20,SPFgready+12,-4
+.d7:	dw SPFgofallglove+21,4,SPFgofallglove+22,4,SPFgofallglove+23,20,SPFgready+14,-4
 SPAgofallstick:						; assgoalie_list 6: a shot from a wide angle, to the right
 	dw .d0,.d1,.d2,.d3,.d4,.d5,.d6,.d7
 	dw 0
-.d0:	dw SPFgsprawlr,4,SPFgsprawlr+1,4,SPFgsprawlr+2,20,SPFgready,-4
-.d1:	dw SPFgsprawlr+3,4,SPFgsprawlr+4,4,SPFgsprawlr+5,20,SPFgready+2,-4
-.d2:	dw SPFgsprawlr+6,4,SPFgsprawlr+7,4,SPFgsprawlr+8,20,SPFgready+4,-4
-.d3:	dw SPFgsprawlr+9,4,SPFgsprawlr+10,4,SPFgsprawlr+11,20,SPFgready+6,-4
-.d4:	dw SPFgsprawlr+12,4,SPFgsprawlr+13,4,SPFgsprawlr+14,20,SPFgready+8,-4
-.d5:	dw SPFgsprawlr+15,4,SPFgsprawlr+16,4,SPFgsprawlr+17,20,SPFgready+10,-4
-.d6:	dw SPFgsprawlr+18,4,SPFgsprawlr+19,4,SPFgsprawlr+20,20,SPFgready+12,-4
-.d7:	dw SPFgsprawlr+21,4,SPFgsprawlr+22,4,SPFgsprawlr+23,20,SPFgready+14,-4
+.d0:	dw SPFgofallstick,4,SPFgofallstick+1,4,SPFgofallstick+2,20,SPFgready,-4
+.d1:	dw SPFgofallstick+3,4,SPFgofallstick+4,4,SPFgofallstick+5,20,SPFgready+2,-4
+.d2:	dw SPFgofallstick+6,4,SPFgofallstick+7,4,SPFgofallstick+8,20,SPFgready+4,-4
+.d3:	dw SPFgofallstick+9,4,SPFgofallstick+10,4,SPFgofallstick+11,20,SPFgready+6,-4
+.d4:	dw SPFgofallstick+12,4,SPFgofallstick+13,4,SPFgofallstick+14,20,SPFgready+8,-4
+.d5:	dw SPFgofallstick+15,4,SPFgofallstick+16,4,SPFgofallstick+17,20,SPFgready+10,-4
+.d6:	dw SPFgofallstick+18,4,SPFgofallstick+19,4,SPFgofallstick+20,20,SPFgready+12,-4
+.d7:	dw SPFgofallstick+21,4,SPFgofallstick+22,4,SPFgofallstick+23,20,SPFgready+14,-4
 SPAwallright:
 	dw .d0,.d1,.d1,.d3,.d3,.d3,.d3,SPAwallleft
 	dw 0
